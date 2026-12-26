@@ -1,5 +1,6 @@
-const CACHE = "label-sheets-v3";   // bumped so the new app.js replaces the old one
-const FILES = ["./", "./index.html", "./app.js", "./manifest.json", "./icon.svg"];
+const CACHE = "label-sheets-v6";   // bumped so the new app.js replaces the old one
+const FILES = ["./", "./index.html", "./app-vector.js", "./manifest.json", "./icon.svg"];
+
 
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)));

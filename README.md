@@ -5,9 +5,9 @@ Turn shipping-label PDFs into printable A4 sheets with dotted cut lines and scis
 **Live app:** https://amit0592.github.io/label-sheets/
 
 ## Features
-
 - Lays out 8 or 10 labels per A4 page (2 × 4 or 2 × 5 grid).
 - Crops each label to its bordered frame.
+- Keeps the original vector content, so text stays selectable and barcodes stay sharp when printed.
 - Dotted cut guides between labels, with a scissors marker at each horizontal cut.
 - Accepts sheets it made earlier as input, so you can re-process them.
 - Installable on Android and iPhone as a home-screen app (Progressive Web App).
@@ -36,7 +36,7 @@ All processing happens in your browser. Uploaded PDFs are never sent to a server
 | File | Purpose |
 |---|---|
 | `index.html` | Page layout and controls |
-| `app.js` | PDF reading, label detection, sheet building |
+| `app-vector.js` | PDF reading, label detection, vector sheet building |
 | `manifest.json` | App name, icon and install settings |
 | `sw.js` | Offline caching (bump `CACHE` when files change) |
 | `icon.svg` | App icon |
@@ -54,8 +54,8 @@ Then open http://localhost:8000.
 ## Limitations
 
 - Label detection looks for the bordered frame. Labels without a clear frame are skipped and listed in the status message.
-- Output is made of label images, so text is not selectable in the result. This is fine for printing.
-- Each label is re-rendered at about 216 dpi, so very small text may look softer than the original.
+- Label layout is based on the original PDF's vector content, so very unusual PDFs (scanned images, or PDFs with unusual structure) may not work.
+- The preview may not display in every browser. The downloaded PDF is the file to check.
 
 ## License
 
