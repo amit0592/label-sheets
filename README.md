@@ -25,6 +25,7 @@ All processing happens in your browser. Uploaded PDFs are never sent to a server
 4. Tap **Make A4 sheets**.
 5. Preview the result and tap **Download PDF**.
 6. Print at **Actual size** (or 100%), not "Fit to page", so the cut lines stay accurate.
+7. If the installed app seems out of date, tap **Update app (clear old version)** at the bottom of the page.
 
 ## Install on your phone
 
