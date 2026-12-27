@@ -1,4 +1,4 @@
-const CACHE = "label-sheets-v7";   // bumped so the new app.js replaces the old one
+const CACHE = "label-sheets-v8";   // bumped so the new app.js replaces the old one
 const FILES = ["./", "./index.html", "./app-vector.js", "./manifest.json", "./icon.svg"];
 
 
