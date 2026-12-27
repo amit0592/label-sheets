@@ -57,6 +57,7 @@ Then open http://localhost:8000.
 - Label detection looks for the bordered frame. Labels without a clear frame are skipped and listed in the status message.
 - Label layout is based on the original PDF's vector content, so very unusual PDFs (scanned images, or PDFs with unusual structure) may not work.
 - The preview may not display in every browser. The downloaded PDF is the file to check.
+- The preview shows only the first three sheets. Download the PDF to see all of them.
 
 ## License
 
