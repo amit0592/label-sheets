@@ -217,7 +217,6 @@ async function buildSheets(labels, sources, perPage, withCuts) {
       const boxLeft = cellX + (cellW - bw * s) / 2;
       const boxBottom = A4_H - (cellTop + (cellH - bh * s) / 2 + bh * s);
 
-      // Position the source page so that its label box sits at (boxLeft, boxBottom).
       // The embedded page's origin is at (0, 0) in its own user space.
       const drawX = boxLeft - L.X0 * s;
       const drawY = boxBottom - L.Y0 * s;
@@ -237,6 +236,25 @@ async function buildSheets(labels, sources, perPage, withCuts) {
   return out.save();
 }
 
+// Shows the first few sheets as canvases on the page, so it works in every mobile browser.
+async function showPreview(bytes) {
+  const holder = el("preview");
+  holder.innerHTML = "";
+  const pdf = await pdfjsLib.getDocument({ data: bytes.slice(0) }).promise;
+  const count = Math.min(pdf.numPages, 3);   // first 3 sheets only, to keep it light
+  for (let p = 1; p <= count; p++) {
+    const page = await pdf.getPage(p);
+    const canvas = await renderPage(page, 1.5);
+    holder.appendChild(canvas);
+  }
+  if (pdf.numPages > count) {
+    const note = document.createElement("p");
+    note.className = "note";
+    note.textContent = `Showing first ${count} of ${pdf.numPages} sheets. Download to see all.`;
+    holder.appendChild(note);
+  }
+}
+
 el("build").addEventListener("click", async () => {
   const files = [...el("files").files];
   if (!files.length) return log("Choose at least one PDF.");
@@ -246,8 +264,11 @@ el("build").addEventListener("click", async () => {
     if (!labels.length) return log("No labels found. Check that these are the label PDFs.");
     log(`Building sheets for ${labels.length} labels...`);
     const bytes = await buildSheets(labels, sources, Number(el("perPage").value), el("cuts").checked);
+
+    log("Preparing preview...");
+    await showPreview(bytes);
+
     const url = URL.createObjectURL(new Blob([bytes], { type: "application/pdf" }));
-    el("preview").src = url;
     const dl = el("download");
     dl.href = url;
     dl.download = `labels-a4-${new Date().toISOString().slice(0, 10)}.pdf`;
