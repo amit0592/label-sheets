@@ -23,6 +23,7 @@
     iframe { width: 100%; height: 60vh; border: 1px solid #ddd; border-radius: 8px; background: #fff; }
     .hidden { display: none; }
     .note { font-size: 13px; color: #666; }
+    .preview canvas { width: 100%; height: auto; border: 1px solid #ddd; border-radius: 8px; background: #fff; margin-bottom: 8px; }
   </style>
 </head>
 <body>
@@ -45,7 +46,7 @@
   </div>
 
   <div class="card">
-    <iframe id="preview" title="Preview"></iframe>
+    <div id="preview" class="preview"></div>
     <a id="download" class="button hidden" download="labels-a4.pdf">Download PDF</a>
     <p class="note">Files are processed on this device. Nothing is uploaded.</p>
   </div>
